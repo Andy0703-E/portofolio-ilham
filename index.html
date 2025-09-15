@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Andi Ilham Pratama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'custom-gray': '#2d2d2d',
+                        'custom-dark': '#1a1a1a',
+                    },
+                    animation: {
+                        'gradient': 'gradient 3s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        gradient: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '100%': { backgroundPosition: '200% 50%' },
+                        },
+                        float: {
+                            '0%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                            '100%': { transform: 'translateY(0px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .animated-gradient {
+            background: linear-gradient(90deg, #424242, #9e9e9e, #ffffff, #9e9e9e, #424242);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .skill-bar {
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .timeline-dot {
+            position: relative;
+        }
+        
+        .timeline-dot::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #424242, #ffffff);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #424242, #ffffff);
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-custom-dark via-custom-gray to-custom-dark min-h-screen overflow-x-hidden">
+    <div class="particles absolute inset-0 z-0 overflow-hidden" id="particles"></div>
+    
+<!-- Hero Section -->
+<section id="home" class="min-h-screen flex items-center justify-center relative pt-16">
+    <div class="container mx-auto px-4 z-10">
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">
+                    Halo, Saya <span class="animated-gradient">Andi Ilham Pratama</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl text-gray-300 mb-6">Multimedia Creative</h2>
+                <p class="text-gray-400 mb-8 max-w-lg">
+                    Seorang kreatif multimedia dengan passion di dunia desain dan teknologi. 
+                    Dengan gaya "Starboy Skena", saya selalu berusaha tampil beda dan menginspirasi.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" class="bg-gradient-to-r from-gray-600 to-gray-400 text-white px-6 py-3 rounded-full font-medium hover:opacity-90 transition-opacity">
+                        Lihat Proyek
+                    </a>
+                    <a href="#contact" class="border border-white text-white px-6 py-3 rounded-full font-medium hover:bg-white/10 transition-colors">
+                        Hubungi Saya
+                    </a>
+                </div>
+                <div class="flex space-x-4 mt-8">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex justify-center items-center text-white hover:bg-white/20 transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex justify-center items-center text-white hover:bg-white/20 transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex justify-center items-center text-white hover:bg-white/20 transition-colors">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex justify-center items-center text-white hover:bg-white/20 transition-colors">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-gradient-to-br from-gray-600 to-white flex justify-center items-center animate-float overflow-hidden">
+                        <div class="w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden">
+                            <img src="./1.jpg" alt="Andi Ilham Pratama" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 bg-gradient-to-r from-gray-600 to-gray-400 text-white px-4 py-2 rounded-full font-bold animate-gradient">
+                        Starboy Skena
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 relative">
+        <div class="container mx-auto px-4 z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-16 relative inline-block">
+                Tentang Saya
+                <span class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white to-transparent mt-2"></span>
+            </h2>
+            
+            <div class="flex flex-col md:flex-row gap-10">
+                <div class="md:w-1/2">
+                    <div class="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+                        <h3 class="text-xl font-semibold text-white mb-4">Informasi Pribadi</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gray-600 to-gray-400 flex justify-center items-center mr-4 text-white flex-shrink-0">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm">Nama Lengkap</p>
+                                    <p class="text-white">Andi Ilham Pratama</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gray-600 to-gray-400 flex justify-center items-center mr-4 text-white flex-shrink-0">
+                                    <i class="fas fa-birthday-cake"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm">Tanggal Lahir</p>
+                                    <p class="text-white">26 Juli 2005</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gray-600 to-gray-400 flex justify-center items-center mr-4 text-white flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm">Tempat Lahir</p>
+                                    <p class="text-white">Selayar</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gray-600 to-gray-400 flex justify-center items-center mr-4 text-white flex-shrink-0">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-400 text-sm">Jurusan</p>
+                                    <p class="text-white">Multimedia</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="bg-gradient-to-br from-white/10 to-white/05 backdrop-blur-sm rounded-2xl p-8 border border-white/10 h-full">
+                        <h3 class="text-xl font-semibold text-white mb-4">Tentang Saya</h3>
+                        <p class="text-gray-300 mb-4">
+                            Saya adalah seorang kreatif multimedia dengan passion di dunia desain dan teknologi. 
+                            Dengan gaya "Starboy Skena", saya selalu berusaha tampil beda dan menginspirasi orang 
+                            di sekitar saya.
+                        </p>
+                        <p class="text-gray-300 mb-6">
+                            Di waktu luang, saya biasanya bermain futsal dan volleyball untuk menjaga kebugaran tubuh. 
+                            Saya percaya bahwa keseimbangan antara kerja dan hobi adalah kunci untuk tetap kreatif.
+                        </p>
+                        
+                        <h4 class="text-lg font-medium text-white mb-3">Minat & Hobi</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-white/10 text-white px-3 py-1 rounded-full text-sm">Futsal</span>
+                            <span class="bg-white/10 text-white px-3 py-1 rounded-full text-sm">Volleyball</span>
+                            <span class="bg-white/10 text-white px-3 py-1 rounded-full text-sm">Desain Grafis</span>
+                            <span class="bg-white/10 text-white px-3 py-1 rounded-full text-sm">Photography</span>
+                            <span class="bg-white/10 text-white px-3 py-1 rounded-full text-sm">Video Editing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 relative">
+        <div class="container mx-auto px-4 z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-16 relative inline-block">
+                Keahlian
+                <span class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white to-transparent mt-2"></span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gradient-to-br from-white/10 to-white/05 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+                    <h3 class="text-xl font-semibold text-white mb-6">Keahlian Teknis</h3>
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-white">Adobe Photoshop</span>
+                                <span class="text-gray-400">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="skill-bar bg-gradient-to-r from-gray-600 to-white h-2.5 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-white">Adobe Illustrator</span>
+                                <span class="text-gray-400">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="skill-bar bg-gradient-to-r from-gray-600 to-white h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-white">Adobe Premiere Pro</span>
+                                <span class="text-gray-400">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="skill-bar bg-gradient-to-r from-gray-600 to-white h-2.5 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-white">After Effects</span>
+                                <span class="text-gray-400">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="skill-bar bg-gradient-to-r from-gray-600 to-white h-2.5 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-white/10 to-white/05 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+                    <h3 class="text-xl font-semibold text-white mb-6">Keahlian Lainnya</h3>
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-white">Photography</span>
+                                <span class="text-gray-400">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="skill-bar bg-gradient-to-r from-gray-600 to-white h-2.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-white">UI/UX Design</span>
+                                <span class="text-gray-400">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="skill-bar bg-gradient-to-r from-gray-600 to-white h-2.5 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-white">Web Development</span>
+                                <span class="text-gray-400">70%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="skill-bar bg-gradient-to-r from-gray-600 to-white h-2.5 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-white">Motion Graphics</span>
+                                <span class="text-gray-400">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                <div class="skill-bar bg-gradient-to-r from-gray-600 to-white h-2.5 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 relative">
+        <div class="container mx-auto px-4 z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-16 relative inline-block">
+                Proyek Terbaru
+                <span class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white to-transparent mt-2"></span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card bg-gradient-to-br from-white/10 to-white/05 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 transition-all duration-500">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/project1/600/400.jpg" alt="Project 1" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Brand Identity Design</h3>
+                        <p class="text-gray-400 mb-4">Pembuatan identitas brand untuk startup lokal dengan konsep modern dan minimalis.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">Branding</span>
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">Logo Design</span>
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">Illustrator</span>
+                        </div>
+                        <a href="#" class="text-white hover:text-gray-300 transition-colors flex items-center">
+                            Lihat Detail <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-gradient-to-br from-white/10 to-white/05 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 transition-all duration-500">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/project2/600/400.jpg" alt="Project 2" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Music Video Editing</h3>
+                        <p class="text-gray-400 mb-4">Editing video klip musik untuk band indie dengan efek visual yang menarik.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">Video Editing</span>
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">Premiere Pro</span>
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">After Effects</span>
+                        </div>
+                        <a href="#" class="text-white hover:text-gray-300 transition-colors flex items-center">
+                            Lihat Detail <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-gradient-to-br from-white/10 to-white/05 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 transition-all duration-500">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/project3/600/400.jpg" alt="Project 3" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Website Portfolio</h3>
+                        <p class="text-gray-400 mb-4">Desain dan pengembangan website portfolio untuk fotografer profesional.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">Web Design</span>
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">HTML/CSS</span>
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">JavaScript</span>
+                        </div>
+                        <a href="#" class="text-white hover:text-gray-300 transition-colors flex items-center">
+                            Lihat Detail <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-gradient-to-br from-white/10 to-white/05 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 transition-all duration-500">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/project4/600/400.jpg" alt="Project 4" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Product Photography</h3>
+                        <p class="text-gray-400 mb-4">Sesi fotografi produk untuk e-commerce lokal dengan konsep lifestyle.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">Photography</span>
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">Lighting</span>
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">Photoshop</span>
+                        </div>
+                        <a href="#" class="text-white hover:text-gray-300 transition-colors flex items-center">
+                            Lihat Detail <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-gradient-to-br from-white/10 to-white/05 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 transition-all duration-500">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/project5/600/400.jpg" alt="Project 5" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Motion Graphics</h3>
+                        <p class="text-gray-400 mb-4">Pembuatan animasi motion graphics untuk kampanye media sosial.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">Motion Design</span>
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">After Effects</span>
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">Animation</span>
+                        </div>
+                        <a href="#" class="text-white hover:text-gray-300 transition-colors flex items-center">
+                            Lihat Detail <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-gradient-to-br from-white/10 to-white/05 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 transition-all duration-500">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/project6/600/400.jpg" alt="Project 6" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">UI Design App</h3>
+                        <p class="text-gray-400 mb-4">Desain antarmuka aplikasi mobile untuk platform fitness dan kesehatan.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">UI Design</span>
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">Figma</span>
+                            <span class="text-xs bg-white/10 text-white px-2 py-1 rounded">Prototyping</span>
+                        </div>
+                        <a href="#" class="text-white hover:text-gray-300 transition-colors flex items-center">
+                            Lihat Detail <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 relative">
+        <div class="container mx-auto px-4 z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-16 relative inline-block">
+                Galeri
+                <span class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white to-transparent mt-2"></span>
+            </h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="gallery-item relative rounded-lg overflow-hidden h-48 shadow-lg transition-all duration-300 cursor-pointer hover:scale-105 hover:shadow-xl" data-caption="Foto Profil">
+                    <img src="./1.jpg" alt="Foto 1" class="w-full h-full object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-black/10 flex items-end p-3 opacity-0 transition-opacity duration-300">
+                        <div class="gallery-caption text-white text-sm font-medium">Foto Profil</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item relative rounded-lg overflow-hidden h-48 shadow-lg transition-all duration-300 cursor-pointer hover:scale-105 hover:shadow-xl" data-caption="Bermain Futsal">
+                    <img src="./2.jpg" alt="Foto 2" class="w-full h-full object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-black/10 flex items-end p-3 opacity-0 transition-opacity duration-300">
+                        <div class="gallery-caption text-white text-sm font-medium">Bermain Futsal</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item relative rounded-lg overflow-hidden h-48 shadow-lg transition-all duration-300 cursor-pointer hover:scale-105 hover:shadow-xl" data-caption="Volleyball">
+                    <img src="./3.jpg" alt="Foto 3" class="w-full h-full object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-black/10 flex items-end p-3 opacity-0 transition-opacity duration-300">
+                        <div class="gallery-caption text-white text-sm font-medium">Volleyball</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item relative rounded-lg overflow-hidden h-48 shadow-lg transition-all duration-300 cursor-pointer hover:scale-105 hover:shadow-xl" data-caption="Ngopi">
+                    <img src="./4.jpg" alt="Foto 4" class="w-full h-full object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-black/10 flex items-end p-3 opacity-0 transition-opacity duration-300">
+                        <div class="gallery-caption text-white text-sm font-medium">Ngopi</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item relative rounded-lg overflow-hidden h-48 shadow-lg transition-all duration-300 cursor-pointer hover:scale-105 hover:shadow-xl" data-caption="Gaya Starboy">
+                    <img src="./5.jpg" alt="Foto 5" class="w-full h-full object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-black/10 flex items-end p-3 opacity-0 transition-opacity duration-300">
+                        <div class="gallery-caption text-white text-sm font-medium">Gaya Starboy</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item relative rounded-lg overflow-hidden h-48 shadow-lg transition-all duration-300 cursor-pointer hover:scale-105 hover:shadow-xl" data-caption="Multimedia Project">
+                    <img src="./6.jpg" alt="Foto 6" class="w-full h-full object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-black/10 flex items-end p-3 opacity-0 transition-opacity duration-300">
+                        <div class="gallery-caption text-white text-sm font-medium">Multimedia Project</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item relative rounded-lg overflow-hidden h-48 shadow-lg transition-all duration-300 cursor-pointer hover:scale-105 hover:shadow-xl" data-caption="Nike Style">
+                    <img src="./7.jpg" alt="Foto 7" class="w-full h-full object-cover transition-transform duration-500">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 to-black/10 flex items-end p-3 opacity-0 transition-opacity duration-300">
+                        <div class="gallery-caption text-white text-sm font-medium">Nike Style</div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative">
+        <div class="container mx-auto px-4 z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-16 relative inline-block">
+                Hubungi Saya
+                <span class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white to-transparent mt-2"></span>
+            </h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gradient-to-br from-white/10 to-white/05 backdrop-blur-sm rounded-2xl p-8 md:p-12 border border-white/10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-6">Informasi Kontak</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gray-600 to-gray-400 flex justify-center items-center mr-4 text-white flex-shrink-0">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400 text-sm">Email</p>
+                                        <p class="text-white">andi.ilham@example.com</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gray-600 to-gray-400 flex justify-center items-center mr-4 text-white flex-shrink-0">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400 text-sm">Telepon</p>
+                                        <p class="text-white">+62 812 3456 7890</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gray-600 to-gray-400 flex justify-center items-center mr-4 text-white flex-shrink-0">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-400 text-sm">Lokasi</p>
+                                        <p class="text-white">Selayar, Indonesia</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8">
+                                <h4 class="text-lg font-medium text-white mb-4">Media Sosial</h4>
+                                <div class="flex space-x-4">
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex justify-center items-center text-white hover:bg-white/20 transition-colors">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex justify-center items-center text-white hover:bg-white/20 transition-colors">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex justify-center items-center text-white hover:bg-white/20 transition-colors">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex justify-center items-center text-white hover:bg-white/20 transition-colors">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex justify-center items-center text-white hover:bg-white/20 transition-colors">
+                                        <i class="fab fa-dribbble"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-6">Kirim Pesan</h3>
+                            <form class="space-y-4">
+                                <div>
+                                    <input type="text" placeholder="Nama Lengkap" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/50">
+                                </div>
+                                <div>
+                                    <input type="email" placeholder="Email" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/50">
+                                </div>
+                                <div>
+                                    <textarea placeholder="Pesan" rows="4" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white/50"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-gradient-to-r from-gray-600 to-gray-400 text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity">
+                                    Kirim Pesan
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-8 bg-black/30 border-t border-white/10">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-400 text-sm mb-4 md:mb-0">
+                    &copy; 2023 Andi Ilham Pratama. All rights reserved.
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Lightbox -->
+    <div class="lightbox hidden fixed inset-0 bg-black/90 z-50 flex flex-col justify-center items-center p-5" id="lightbox">
+        <span class="close-lightbox absolute top-5 right-8 text-white text-4xl cursor-pointer transition-colors duration-300 hover:text-gray-400">&times;</span>
+        <img class="lightbox-content max-w-full max-h-[80vh] mx-auto block border-3 border-white shadow-lg" id="lightbox-img">
+        <div class="lightbox-caption text-white mt-4 text-center text-base md:text-lg max-w-[80%]" id="lightbox-caption"></div>
+    </div>
+
+    <script>
+        // Particle animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30; // Reduced for better performance on mobile
+            
+            for (let i = 0; i < particleCount; i++) {
+                createParticle();
+            }
+            
+            function createParticle() {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size between 2px and 5px
+                const size = Math.random() * 3 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random opacity
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                
+                particlesContainer.appendChild(particle);
+                
+                // Animate particle
+                animateParticle(particle);
+            }
+            
+            function animateParticle(particle) {
+                // Random animation duration between 10s and 20s
+                const duration = Math.random() * 10 + 10;
+                const delay = Math.random() * 5;
+                
+                // Random movement
+                const moveX = (Math.random() - 0.5) * 100;
+                const moveY = (Math.random() - 0.5) * 100;
+                
+                particle.animate([
+                    { transform: 'translate(0, 0)', opacity: particle.style.opacity },
+                    { transform: `translate(${moveX}px, ${moveY}px)`, opacity: 0 }
+                ], {
+                    duration: duration * 1000,
+                    delay: delay * 1000,
+                    iterations: Infinity
+                });
+            }
+            
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Close mobile menu when clicking on a link
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+            
+            // Smooth scrolling for navigation links
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Animate skill bars when in viewport
+            const skillBars = document.querySelectorAll('.skill-bar');
+            
+            const animateSkillBars = () => {
+                skillBars.forEach(bar => {
+                    const barTop = bar.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (barTop < windowHeight - 100) {
+                        const width = bar.style.width;
+                        bar.style.width = '0';
+                        setTimeout(() => {
+                            bar.style.width = width;
+                        }, 100);
+                    }
+                });
+            };
+            
+            // Initial check
+            animateSkillBars();
+            
+            // Check on scroll
+            window.addEventListener('scroll', animateSkillBars);
+            
+            // Gallery lightbox functionality
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const closeLightbox = document.querySelector('.close-lightbox');
+            
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const imgSrc = this.querySelector('img').src;
+                    const caption = this.getAttribute('data-caption');
+                    
+                    lightboxImg.src = imgSrc;
+                    lightboxCaption.textContent = caption;
+                    lightbox.classList.remove('hidden');
+                    lightbox.classList.add('flex');
+                    
+                    // Prevent body scroll when lightbox is open
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            closeLightbox.addEventListener('click', function() {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close lightbox when clicking outside the image
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) {
+                    lightbox.classList.add('hidden');
+                    lightbox.classList.remove('flex');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Close lightbox with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                    lightbox.classList.add('hidden');
+                    lightbox.classList.remove('flex');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Form submission
+            const contactForm = document.querySelector('form');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Create a simple notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed bottom-4 right-4 bg-gradient-to-r from-gray-600 to-gray-400 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+                notification.textContent = 'Pesan Anda telah terkirim!';
+                document.body.appendChild(notification);
+                
+                // Reset form
+                this.reset();
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
